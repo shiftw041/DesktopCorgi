@@ -1,0 +1,14 @@
+{
+  "name": "desktopcorgi-viewer",
+  "private": true,
+  "scripts": {
+    "build": "cd .. && node web/bundle.cjs",
+    "offline": "cd .. && python web/offline.py"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

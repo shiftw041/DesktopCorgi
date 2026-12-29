@@ -1,8 +1,15 @@
-# DesktopCorgi
+# 尼莫 · Codex 智能伙伴
 
-基于 [BXC（白小纯）的《猛兽派对》钓鱼视频](https://www.bilibili.com/video/BV1RQsq6bEXF/) 制作的 Windows 桌宠，主角是柯基尼莫。
+![尼莫提鱼跑、挥爪、敲键盘和审阅](codex-pet/preview.webp)
 
-- 钓上传奇鱼、举鱼转圈、跑去卖鱼，配有视频原声。
-- 跟着鼠标旁的蓝蝴蝶转头，点击头、肚子或爪子会有不同反应。
-- 戴上眼镜，跟着你的打字节奏敲键盘。
-- 闲时打盹、倒头睡觉，定时提醒你休息和喝水。
+[下载伙伴分支](https://github.com/shiftw041/DesktopCorgi/archive/refs/heads/codex-pet.zip) · [Windows 桌宠](https://github.com/shiftw041/DesktopCorgi/tree/main)
+
+解压后把 [codex-pet/nemo](codex-pet/nemo) 文件夹复制到 Codex 的 pets 目录，保留文件夹内的 pet.json 和 spritesheet.webp。
+
+- Windows 使用用户目录下的 `%USERPROFILE%\.codex\pets\nemo`
+- macOS 和 Linux 使用 `~/.codex/pets/nemo`
+- 如自定义了 CODEX_HOME，请使用该目录下的 `pets/nemo`
+
+在 Codex 设置里刷新智能伙伴列表，选择「尼莫」。它会在工作时戴上眼镜敲键盘，等你确认时歪头，拖动时提着鱼跑。
+
+这套动画来自 [BXC 的柯基钓鱼视频](https://www.bilibili.com/video/BV1RQsq6bEXF/) 启发的 DesktopCorgi 模型。伙伴只需要两份本地资源，无需启动桌宠程序。

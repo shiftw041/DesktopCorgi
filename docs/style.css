@@ -110,3 +110,64 @@ footer svg{width:14px;height:14px}
 }
 @media(max-width:375px){.logo{font-size:17px}.download{padding:0 10px}.links{gap:9px}#deck{padding-inline:6px}.transport,.right{gap:1px}#actions{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* The small player uses native video and one still image at a time. */
+#view #movie,#view #orbit{mix-blend-mode:multiply}
+#view #sprite,#orbit{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+#view #wing{height:44px;width:44px;transform:translate(-50%,-41%);z-index:2}
+#view:before{display:none}
+#view.rest:before{display:block;left:var(--sx,50%);bottom:auto;top:var(--sy,82%);width:var(--sw,32%);height:4%;transform:translate(-50%,-30%)}
+#view #cover,#view #sprite{max-width:none;filter:none}
+#workspace[data-mode=pet] #view{cursor:default;touch-action:pan-y}
+#workspace[data-mode=pet] #view.touched{cursor:none}
+#workspace[data-mode=pet] #view.dragging{cursor:grabbing}
+#workspace[data-mode=orbit] #view{cursor:grab;touch-action:pan-y}
+#workspace[data-mode=orbit] #view:active{cursor:grabbing}
+#orbit{height:83%;width:auto;aspect-ratio:1;top:49%;left:50%;object-fit:contain}
+#petDeck{display:flex;align-items:center;gap:clamp(7px,1.2vw,17px);padding:0 4%;height:80px;justify-content:center}
+#petDeck button,#modelTab{border-radius:22px;font-weight:600;font-size:14px;color:#614c3b;height:40px;padding:0 16px;gap:7px;white-space:nowrap;background:#f7f4ee}
+#petDeck #catch{color:white;background:#df6d21;box-shadow:0 3px 9px #df6d2119}
+#petDeck #catch:hover{background:#bc5514}
+#petDeck #petSound{padding:0;width:40px;border-radius:50%;margin-left:auto;background:none}
+#petDeck #auto{background:transparent;padding-inline:4px}
+#petDeck #keysMode[aria-pressed=true],#modelTab,#petDeck button:hover{background:#fff0dd;color:#ab490a}
+#modelTab{font-size:13px;height:33px;padding-inline:13px}
+.dot{position:relative;display:inline-block;background:#d4cdc6;width:27px;height:16px;border-radius:10px}
+.dot:after{content:'';position:absolute;top:3px;left:3px;width:10px;height:10px;border-radius:100%;background:#fff;transition:transform .16s}
+[aria-pressed=true] .dot{background:#e5772a}
+[aria-pressed=true] .dot:after{transform:translateX(11px)}
+#workspace[data-mode=pet] .hint{background:#fff9edb5;max-width:max-content;border-radius:14px;padding:2px 10px;margin:auto;bottom:4.5%}
+#notice{line-height:1.55}
+#deck #rate{white-space:nowrap}
+nav button{padding-inline:15px;white-space:nowrap}
+#view #cover{height:68%;width:auto}
+#workspace[data-mode=model] #soundSwitch,#workspace[data-mode=orbit] #soundSwitch{display:none}
+#workspace[data-mode=model] #modelTab{background:#f4eee5;color:#755737}
+@media(min-width:811px) and (max-width:1050px){
+ nav button{padding-inline:10px;font-size:13px;gap:4px}
+ #petDeck{padding-inline:12px;gap:7px}
+ #petDeck button{padding-inline:10px;font-size:13px}
+ .logo{font-size:18px}.links{gap:8px}.download{padding-inline:10px}
+}
+@media(max-width:810px){
+ nav{max-width:520px}
+ nav button{padding:8px 2px}
+ #petDeck{height:61px;padding-inline:10px;gap:6px}
+ #petDeck button{height:35px;font-size:12px;padding:0 8px;gap:4px}
+ #petDeck svg{width:16px;height:16px}#petDeck #petSound{width:28px}
+ #view #wing{height:37px;width:37px}
+ #petDeck #auto{padding:0 2px}
+ #workspace[data-mode=pet] .hint{bottom:4%}
+}
+@media(max-width:465px){
+ nav button svg{display:none}
+ nav button{font-size:12.5px}
+ .bar{top:4%}#view #wing{width:31px;height:31px}
+}
+@media(max-width:358px){
+ #petDeck{gap:3px;padding-inline:5px}#petDeck button{padding-inline:7px}
+ #petDeck #keysMode svg{display:none}
+ nav button{font-size:12px}
+}
+@media(pointer:coarse){
+ #workspace[data-mode=pet] #view.touched{cursor:default}
+}

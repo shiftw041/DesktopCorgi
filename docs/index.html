@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf9f6">
-<title>DesktopCorgi · 尼莫动作预览</title>
-<meta name="description" content="转动尼莫的三维模型，看看柯基钓鱼、举鱼转圈、戴眼镜敲键盘的 17 个桌宠动作。">
+<title>DesktopCorgi · 柯基尼莫</title>
+<meta name="description" content="和尼莫一起钓鱼、追蝴蝶、敲键盘。试试 17 个桌宠动作，拖动查看 360° 环视图。">
 <meta property="og:image" content="https://shiftw041.github.io/DesktopCorgi/assets/Nemo.png">
 <link rel="icon" href="assets/paw.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=webpet2">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -27,12 +27,18 @@
 <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
 <symbol id="list" viewBox="0 0 24 24"><path d="M3 6h14M3 12h8M3 18h6m6-9 7 4.5-7 4.5z"/></symbol>
 <symbol id="ext" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="pet" viewBox="0 0 24 24"><path d="M4 12 3 3q4-.4 6 3a15 15 0 0 1 6 0q2-3.4 6-3l-1 9c5 9-21 9-16 0Z"/><path d="M8 11h.15M16 11h.15M11 14h2l-1 1Z" stroke-width="2.4"/><path d="M9 18q3 4 6 0"/></symbol>
+<symbol id="fish" viewBox="0 0 24 24"><path d="M3 6q4 1 6 5c3-5 8-5 13 1-5 6-10 6-13 1q-2 4-6 5l2-6z"/><circle cx="17" cy="11.5" r=".6"/></symbol>
+<symbol id="keys" viewBox="0 0 24 24"><rect x="1.8" y="5" width="20.4" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></symbol>
+<symbol id="cycle" viewBox="0 0 24 24"><path d="M3 9Q5 3 11 3h4l-3-2m3 2-3 3M21 15q-2 6-8 6H9l3 2m-3-2 3-3"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="orbitIcon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.6" ry="9.4"/><path d="M4 9C-5 14 16 18 22 13q2-2-2-4m-5 3 2 3-2 3"/></symbol>
 </svg>
 <header>
-  <a class="logo" href="./" aria-label="DesktopCorgi 首页"><img src="assets/paw.svg" alt="">DesktopCorgi</a>
+  <a class="logo" href="#home" aria-label="DesktopCorgi 首页"><img src="assets/paw.svg" alt="">DesktopCorgi</a>
   <nav aria-label="预览模式">
-    <button id="filmTab" aria-pressed="true"><svg><use href="#film"/></svg>动作演示</button>
-    <button id="modelTab" aria-pressed="false"><svg><use href="#cube"/></svg>三维模型</button>
+    <button id="petTab" aria-pressed="true"><svg><use href="#pet"/></svg>网页桌宠</button>
+    <button id="filmTab" aria-pressed="false"><svg><use href="#film"/></svg>动作演示</button>
+    <button id="orbitTab" aria-pressed="false"><svg><use href="#orbitIcon"/></svg>360° 环视</button>
     <button id="refsTab" aria-pressed="false"><svg><use href="#photos"/></svg>原图对照</button>
   </nav>
   <div class="links">
@@ -41,24 +47,33 @@
   </div>
 </header>
 <main>
-<div id="workspace">
+<div id="workspace" data-mode="pet">
  <section id="player" aria-label="动作播放器">
    <div class="stage">
-     <div class="bar"><div class="caption"><small>尼莫<span> / </span>NEMO</small><h1 id="title">举鱼</h1></div>
+     <div class="bar"><div class="caption"><small>尼莫<span> / </span>NEMO</small><h1 id="title">摸摸我</h1></div>
       <div class="tools">
        <button id="resetView" hidden title="重置视角" aria-label="重置视角"><svg><use href="#reset"/></svg></button>
        <button id="expandView" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button>
       </div>
      </div>
      <div id="view">
-      <img id="cover" alt="尼莫举起一条鱼" src="assets/cover.webp">
+      <img id="cover" alt="柯基尼莫" src="assets/idle.webp" draggable="false">
+      <canvas id="sprite" hidden width="272" height="336"></canvas>
+      <canvas id="orbit" hidden width="384" height="384"></canvas>
+      <img id="wing" alt="" hidden draggable="false">
       <video hidden id="movie" playsinline muted preload="none"></video>
       <div id="space" hidden></div>
      </div>
-     <div class="hint" id="hint">点击尼莫播放</div>
+     <div class="hint" id="hint">摸摸尼莫，或拖动它换个位置</div>
      <div id="notice" role="status" hidden></div>
    </div>
-   <div id="deck">
+   <div id="petDeck">
+     <button id="catch" title="从抛竿到卖鱼"><svg><use href="#fish"/></svg>钓传奇</button>
+     <button id="keysMode" aria-pressed="false" title="只响应当前页面的按键，不记录输入"><svg><use href="#keys"/></svg>键盘联动</button>
+     <button id="auto" aria-pressed="true" title="空闲时自动切换动作"><span class="dot"></span>自动动作</button>
+     <button id="petSound" title="开启原声" aria-label="开启原声"><svg><use href="#mute"/></svg></button>
+   </div>
+   <div id="deck" hidden>
     <div class="transport">
      <button id="prevFrame" title="上一帧（←）" aria-label="上一帧"><svg><use href="#prev"/></svg></button>
      <button id="toggle" aria-label="播放" title="播放（空格）"><svg><use href="#play"/></svg></button>
@@ -73,18 +88,20 @@
    </div>
  </section>
  <aside>
-   <div class="listHead"><h2>动作库 <span>17</span></h2><button id="all"><svg><use href="#list"/></svg>全部连播</button></div>
+   <div class="listHead"><h2>动作库 <span>17</span></h2><button id="all"><svg><use href="#list"/></svg>全部连播</button><button id="modelTab" hidden><svg><use href="#cube"/></svg>实时 3D</button></div>
    <div id="actions" aria-label="选择动作"></div>
  </aside>
 </div>
 <section id="comparison" hidden>
- <div class="compare"><figure><figcaption>游戏参考</figcaption><img data-ref="ref0.png" alt="尼莫游戏形象"></figure>
- <figure><figcaption>打印模型</figcaption><img data-ref="ref1.png" alt="多色打印的尼莫"></figure>
- <figure><figcaption>毛绒桌宠</figcaption><img data-ref="Nemo.png" alt="重建的毛绒尼莫"></figure></div>
- <figure class="views"><figcaption>模型三视图</figcaption><img data-ref="Nemo-views.png" alt="尼莫正面、侧面与背面"></figure>
+ <div class="compare"><figure><figcaption>游戏参考</figcaption><img data-ref="ref0.webp" alt="尼莫游戏形象"></figure>
+ <figure><figcaption>打印模型</figcaption><img data-ref="ref1.webp" alt="多色打印的尼莫"></figure>
+ <figure><figcaption>毛绒桌宠</figcaption><img data-ref="Nemo.webp" alt="重建的毛绒尼莫"></figure></div>
+ <figure class="views"><figcaption>模型三视图</figcaption><img data-ref="Nemo-views.webp" alt="尼莫正面、侧面与背面"></figure>
 </section>
-<footer><span>DesktopCorgi <b>·</b> v3.1</span><a href="https://www.bilibili.com/video/BV1RQsq6bEXF/" target="_blank" rel="noopener">BXC 原视频<svg><use href="#ext"/></svg></a><a href="https://github.com/shiftw041/DesktopCorgi/tree/codex-pet" target="_blank" rel="noopener">Codex 智能伙伴<svg><use href="#ext"/></svg></a></footer>
+<footer><span>DesktopCorgi <b>·</b> 尼莫</span><a href="https://www.bilibili.com/video/BV1RQsq6bEXF/" target="_blank" rel="noopener">BXC 原视频<svg><use href="#ext"/></svg></a><a href="https://github.com/shiftw041/DesktopCorgi/tree/codex-pet" target="_blank" rel="noopener">Codex 智能伙伴<svg><use href="#ext"/></svg></a></footer>
 </main>
-<script src="player.js"></script>
+<script id="motionData" type="application/json">{"names": ["front", "rear", "prize", "spin", "run", "lift", "offer", "hello", "peek", "stretch", "water", "nap", "pawL", "pawR", "jump", "sleep", "typing"], "labels": ["正面钓鱼", "背面钓鱼", "举鱼", "转圈", "提鱼跑", "接鱼", "递鱼", "挥爪", "歪头", "伸懒腰", "喝水", "打盹", "左扑", "右扑", "跳跃", "倒地睡觉", "敲键盘"], "frames": [145, 145, 112, 76, 99, 31, 31, 61, 76, 97, 106, 121, 34, 34, 34, 199, 147], "seq": ["front", "prize", "spin", "spin", "run", "offer", "hello", "peek", "water", "stretch", "nap", "jump", "pawL", "pawR", "rear", "prize", "offer", "sleep", "typing", "lift"], "cuts": [0, 145, 257, 333, 409, 508, 539, 600, 676, 782, 879, 1000, 1034, 1068, 1102, 1247, 1359, 1390, 1589, 1736, 1767], "poster": [74, 76, 30, 22, 29, 24, 5, 23, 31, 43, 50, 63, 14, 14, 14, 102, 89], "bounds": [[232, 68, 807, 626], [13, 40, 804, 608], [306, 211, 605, 595], [109, 216, 675, 595], [254, 210, 614, 599], [298, 216, 617, 595], [298, 216, 617, 595], [298, 215, 614, 595], [285, 214, 559, 595], [218, 211, 645, 600], [298, 223, 559, 595], [298, 190, 589, 602], [290, 192, 641, 602], [219, 200, 568, 602], [265, 168, 595, 602], [215, 210, 606, 600], [298, 226, 559, 600]]}</script>
+<script src="player.js?v=webpet2"></script>
 </body>
 </html>
+

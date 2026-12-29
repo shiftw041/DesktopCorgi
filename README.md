@@ -1,6 +1,6 @@
 # DesktopCorgi
 
-[在线预览](https://shiftw041.github.io/DesktopCorgi/) · [离线 HTML](https://github.com/shiftw041/DesktopCorgi/releases/download/v3.1.0/Nemo.html) · [下载桌宠](https://github.com/shiftw041/DesktopCorgi/releases/download/v3.1.0/DesktopCorgi-v3.1.0-windows-x64.zip) · [Codex 智能伙伴](https://github.com/shiftw041/DesktopCorgi/tree/codex-pet)
+[试玩网页桌宠](https://shiftw041.github.io/DesktopCorgi/) · [离线 ZIP](https://github.com/shiftw041/DesktopCorgi/releases/download/v3.1.0/DesktopCorgi-offline.zip) · [单文件 HTML](https://github.com/shiftw041/DesktopCorgi/releases/download/v3.1.0/Nemo.html) · [下载桌宠](https://github.com/shiftw041/DesktopCorgi/releases/download/v3.1.0/DesktopCorgi-v3.1.0-windows-x64.zip) · [Codex 智能伙伴](https://github.com/shiftw041/DesktopCorgi/tree/codex-pet)
 
 基于 [BXC（白小纯）的《猛兽派对》钓鱼视频](https://www.bilibili.com/video/BV1RQsq6bEXF/) 制作的 Windows 桌宠，主角是柯基尼莫。
 
